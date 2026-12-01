@@ -108,7 +108,7 @@ Para publicar en GitHub Pages, la API necesita su archivo `.env` con el token y 
 
 ## Diseño
 
-Las pantallas y los componentes están en Figma: https://www.figma.com/design/bweXpA31cIBoh4L3Uqg7VB
+Las pantallas y los componentes están en Figma: https://www.figma.com/design/bweXpA31cIBoh4L3Uqg7VB/Sin-t%C3%ADtulo?node-id=0-1&t=NSkEKoZHDxdBAvic-1
 
 ## Conexión con la API
 
