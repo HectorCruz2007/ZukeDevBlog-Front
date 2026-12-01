@@ -1,0 +1,42 @@
+/* ---------- Plantillas ---------- */
+.picker { display: flex; flex-direction: column; gap: 24px; }
+
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tpl-card { padding: 20px; display: flex; flex-direction: column; gap: 10px; text-align: left; transition: border-color .15s, box-shadow .15s; }
+button.tpl-card:hover, button.tpl-card:focus-visible { border-color: var(--accent); box-shadow: 0 6px 20px rgba(124, 58, 237, .12); }
+.tpl-card h3 { font-size: 19px; }
+.tpl-card p { color: var(--muted); font-size: 13px; line-height: 1.5; flex: 1; }
+.tpl-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.tpl-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); white-space: nowrap; }
+.tpl-badge.own { background: var(--accent-soft); color: var(--accent-strong); }
+
+.tpl-blank { border: 1.5px dashed #cfc5e0; background: var(--faint); align-items: flex-start; }
+.tpl-blank-plus { width: 34px; height: 34px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); color: var(--accent); font-size: 20px; display: flex; align-items: center; justify-content: center; }
+
+.block-strip { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.block-strip .block-icon { width: 26px; height: 26px; font-size: 10px; border-radius: 6px; }
+.strip-more { font-size: 12px; color: var(--muted-2); margin-left: 2px; }
+
+.tpl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tpl-section { display: flex; flex-direction: column; gap: 14px; }
+.tpl-section-title { font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.tpl-section-title span { color: var(--muted-2); font-weight: 500; margin-left: 4px; }
+.tpl-empty { padding: 24px; color: var(--muted); line-height: 1.6; }
+
+.based-on { margin-left: 8px; color: var(--accent-strong); }
+.based-on a { text-decoration: underline; }
+
+/* Pista dentro de un bloque (editor de plantillas) */
+.hint-field { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 12px; color: var(--accent-strong); font-weight: 500; }
+fieldset.doc { border: none; min-width: 0; padding: 0; margin: 0 auto; }
+fieldset.doc:disabled .eblock { pointer-events: none; }
+
+/* Diálogo "Guardar como plantilla" */
+.modal { max-width: 480px; }
+.choice { border: none; display: flex; flex-direction: column; gap: 10px; }
+.choice .radio { align-items: flex-start; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); }
+.choice .radio:has(input:checked) { border-color: var(--accent); background: var(--faint); }
+.choice .radio input { margin-top: 2px; }
+.choice .radio span { display: flex; flex-direction: column; gap: 2px; }
+.choice small { font-size: 12px; color: var(--muted); }
+.tpl-help { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }

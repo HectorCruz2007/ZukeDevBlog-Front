@@ -1,0 +1,56 @@
+ZukeDevBlog-Front/
+├── index.html              # Página base: fuentes (Inter, Space Grotesk, JetBrains Mono) y punto de entrada
+├── package.json             # Dependencias (React, React Router, Vite) y scripts dev/build
+├── package-lock.json        # Versiones exactas instaladas
+├── vite.config.js           # Puerto 5173 y proxy de /api y /static hacia la API (puerto 8000)
+├── .env.example             # VITE_API_URL, por si la API está en otra dirección
+├── .gitignore
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── main.jsx             # Monta React con el router, la sesión y los estilos
+│   ├── App.jsx              # Rutas: blog público, login, CMS y generador
+│   ├── api/
+│   │   ├── client.js        # fetch con token, manejo de errores y sesión en localStorage
+│   │   └── endpoints.js     # Una función por endpoint de la API
+│   ├── context/
+│   │   └── AuthContext.jsx  # Login, logout, cambio de contraseña y cierre automático al expirar el token
+│   ├── components/
+│   │   ├── ui.jsx           # Logo, Button, StatusPill, Spinner, Alert, ConfirmDialog
+│   │   ├── layouts.jsx      # RequireAdmin, AdminLayout (barra lateral) y BlogLayout (barra superior y pie)
+│   │   ├── templates.jsx    # BlockStrip, TemplatePicker (nuevo post) y SaveTemplateDialog
+│   │   ├── blocks/
+│   │   │   ├── blockTypes.js   # Tipos de bloque, bloques vacíos y conversión para posts y plantillas
+│   │   │   └── BlockView.jsx   # Cómo se ve cada bloque en el blog y en la vista previa
+│   │   └── editor/
+│   │       ├── BlockEditor.jsx # Lista de bloques: seleccionar, mover, arrastrar, duplicar, eliminar, agregar
+│   │       ├── BlockFields.jsx # Campos de cada tipo de bloque
+│   │       └── inputs.jsx      # AutoTextarea e ImageInput (subir imagen o pegar URL)
+│   ├── pages/
+│   │   ├── cms/
+│   │   │   ├── LoginPage.jsx   # Inicio de sesión del administrador
+│   │   │   ├── PostsPage.jsx   # Lista con filtros, paginación y eliminar
+│   │   │   ├── AccountPage.jsx # Mi cuenta: cambiar la contraseña
+│   │   │   ├── MetricsPage.jsx # Panel de métricas: indicadores, gráfica de visitas y rankings
+│   │   │   ├── TemplatesPage.jsx      # Lista de plantillas: usar, editar, duplicar, eliminar
+│   │   │   ├── TemplateEditorPage.jsx # Editor de plantillas con pistas por bloque
+│   │   │   └── EditorPage.jsx  # Selector de plantilla y editor por bloques: guardar, publicar y generar el sitio, vista previa
+│   │   ├── generator/
+│   │   │   ├── GeneratePage.jsx # Destino en GitHub Pages, resumen, botón de generar e historial
+│   │   │   └── BuildPage.jsx    # Avance en vivo: pasos, progreso, registro y enlaces a GitHub Pages
+│   │   └── blog/               # Vista previa local del blog publicado
+│   │       ├── HomePage.jsx     # Portada, post destacado y lista
+│   │       ├── PostPage.jsx     # Post completo con sus bloques (y registra la visita)
+│   │       └── NotFoundPage.jsx # Página 404
+│   ├── styles/
+│   │   ├── base.css         # Paleta, tipografías, botones, formularios y avisos
+│   │   ├── cms.css          # Barra lateral, login, tabla de posts y generador
+│   │   ├── editor.css       # Editor por bloques
+│   │   ├── blog.css         # Blog público y artículo
+│   │   ├── metrics.css      # Panel de métricas
+│   │   └── templates.css    # Plantillas: selector, tarjetas y diálogo
+│   └── utils/
+│       ├── errors.js        # Convierte los errores 400 de la API en mensajes por campo y bloque
+│       └── format.js        # Fechas y minutos de lectura
+├── README.md
+└── tree.txt
