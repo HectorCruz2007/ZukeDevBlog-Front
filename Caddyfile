@@ -1,0 +1,28 @@
+# Caddy hace tres cosas: HTTPS automático, entregar el front ya compilado y pasar la API a su contenedor.
+# SITE_ADDRESS viene del .env del servidor (un dominio = HTTPS automático; ":80" = solo HTTP).
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Lo mismo que hace el proxy de Vite en desarrollo (vite.config.js): estas rutas son de la API
+	@backend path /api/* /static/* /landing-assets/* /landing-preview/*
+	handle @backend {
+		reverse_proxy api:8000
+	}
+
+	# Todo lo demás es el front (SPA): una ruta interna como /cms/posts vuelve a index.html en lugar de dar 404
+	handle {
+		root * /srv
+		@hashed path /assets/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@shell not path /assets/*
+		header @shell Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
