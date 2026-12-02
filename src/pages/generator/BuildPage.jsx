@@ -43,7 +43,7 @@ export default function BuildPage() {
   async function retry() {
     setRetrying(true);
     try {
-      const { buildId } = await api.startBuild();
+      const { buildId } = await api.startBuild(build.siteId);
       navigate(`/cms/sitio/builds/${buildId}`);
     } catch (err) {
       setError(err.message);
@@ -65,15 +65,19 @@ export default function BuildPage() {
 
   const done = build.steps.filter((s) => s.status === 'done').length;
   const running = build.steps.some((s) => s.status === 'running') ? 0.5 : 0;
+  const isLanding = build.siteId === api.LANDING_SITE;
+  const siteLink = isLanding ? '/cms/sitio?sitio=landing' : '/cms/sitio';
+  const unit = isLanding ? 'blogs recientes' : 'posts';
+  const preview = isLanding ? '/landing-preview/' : '/';
   const progress = build.status === 'ready' ? 100 : Math.round(((done + running) / build.steps.length) * 100);
 
   return (
     <>
-      <div className="crumb"><Link to="/cms/sitio">Generar sitio</Link> / <b>Generación #{build.id}</b></div>
+      <div className="crumb"><Link to={siteLink}>Generar sitio · {isLanding ? 'Landing' : 'Blog'}</Link> / <b>Generación #{build.id}</b></div>
       <div className="page-head" style={{ alignItems: 'center' }}>
         <div>
           <h1>Generación #{build.id}</h1>
-          <p>Iniciada {formatDateTime(build.startedAt)} · {build.postCount} posts · GET /api/v1/builds/{build.id}</p>
+          <p>{isLanding ? 'Landing' : 'Blog'} · iniciada {formatDateTime(build.startedAt)} · {build.postCount} {unit} · GET /api/v1/builds/{build.id}</p>
         </div>
         <StatusPill status={build.status} />
       </div>
@@ -108,20 +112,24 @@ export default function BuildPage() {
           {build.status === 'ready' && build.url && (
             <div className="banner ok">
               <b>Listo</b>
-              El sitio se publicó en GitHub Pages con {build.postCount} posts. GitHub tarda 1 o 2 minutos en mostrar los cambios.
+              {isLanding ? 'La landing' : 'El sitio'} se publicó en GitHub Pages con {build.postCount} {unit}. GitHub tarda 1 o 2 minutos en mostrar los cambios.
               <a href={build.url} target="_blank" rel="noreferrer" className="mono" style={{ fontSize: 12 }}>{build.url}</a>
               <div style={{ display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
                 <a href={build.url} target="_blank" rel="noreferrer" className="btn btn-dark btn-sm">Ver en GitHub Pages ↗</a>
                 {build.commitUrl && <a href={build.commitUrl} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">Ver commit ↗</a>}
-                <Link to="/" target="_blank" className="btn btn-outline btn-sm">Vista previa local ↗</Link>
+                {isLanding
+                  ? <a href={preview} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">Vista previa local ↗</a>
+                  : <Link to={preview} target="_blank" className="btn btn-outline btn-sm">Vista previa local ↗</Link>}
               </div>
             </div>
           )}
           {build.status === 'ready' && !build.url && (
             <div className="banner ok">
               <b>Generación local</b>
-              Esta generación no se subió a GitHub Pages, así que solo cambió la vista previa local del blog.
-              <Link to="/" target="_blank" className="btn btn-outline btn-sm" style={{ marginTop: 6 }}>Vista previa local ↗</Link>
+              Esta generación no se subió a GitHub Pages, así que solo cambió la vista previa local {isLanding ? 'de la landing' : 'del blog'}.
+              {isLanding
+                ? <a href={preview} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm" style={{ marginTop: 6 }}>Vista previa local ↗</a>
+                : <Link to={preview} target="_blank" className="btn btn-outline btn-sm" style={{ marginTop: 6 }}>Vista previa local ↗</Link>}
             </div>
           )}
           {build.status === 'failed' && (
@@ -129,7 +137,7 @@ export default function BuildPage() {
               <b>Fallido</b>
               {build.message}
               <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
-                <Link to="/cms/posts" className="btn btn-outline btn-sm">Ir a los posts</Link>
+                <Link to={isLanding ? '/cms/landing' : '/cms/posts'} className="btn btn-outline btn-sm">{isLanding ? 'Ir a la landing' : 'Ir a los posts'}</Link>
                 <Button variant="outline" size="sm" onClick={retry} disabled={retrying}>Reintentar</Button>
               </div>
             </div>

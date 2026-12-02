@@ -35,11 +35,18 @@ export const createTemplate = (template) => request('/templates', { method: 'POS
 export const updateTemplate = (id, template) => request(`/templates/${id}`, { method: 'PUT', body: template });
 export const deleteTemplate = (id) => request(`/templates/${id}`, { method: 'DELETE' });
 
-// ---------- Generador de sitios ----------
-export const startBuild = () => request('/builds', { method: 'POST', body: { siteId: 1 } });
-export const listBuilds = () => request('/builds');
+// ---------- Landing ----------
+export const getLanding = () => request('/landing');
+export const saveLanding = (landing) => request('/landing', { method: 'PUT', body: landing });
+export const listTechnologies = () => request('/landing/technologies');
+
+// ---------- Generador de sitios (1 = blog, 2 = landing) ----------
+export const BLOG_SITE = 1;
+export const LANDING_SITE = 2;
+export const startBuild = (siteId = BLOG_SITE) => request('/builds', { method: 'POST', body: { siteId } });
+export const listBuilds = (siteId) => request(siteId ? `/builds?siteId=${siteId}` : '/builds');
 export const getBuild = (id) => request(`/builds/${id}`);
-export const getSite = () => request('/sites/1'); // destino en GitHub Pages
+export const getSite = (siteId = BLOG_SITE) => request(`/sites/${siteId}`); // destino en GitHub Pages
 
 // ---------- Métricas ----------
 // tzOffset: minutos de diferencia con UTC, para que los días coincidan con la hora local

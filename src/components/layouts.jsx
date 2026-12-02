@@ -41,11 +41,16 @@ export function AdminLayout() {
           </NavLink>
           <NavItem to="/cms/posts/new">Nuevo post</NavItem>
           <NavItem to="/cms/plantillas">Plantillas</NavItem>
+          <NavItem to="/cms/landing">Landing</NavItem>
           <p className="nav-label">Sitio</p>
           <NavItem to="/cms/sitio">Generar sitio</NavItem>
           <a className="nav-item" href="/" target="_blank" rel="noreferrer">
             <span className="nav-dot" aria-hidden="true" />
             Ver blog ↗
+          </a>
+          <a className="nav-item" href="/landing-preview/" target="_blank" rel="noreferrer">
+            <span className="nav-dot" aria-hidden="true" />
+            Ver landing ↗
           </a>
           <p className="nav-label">Cuenta</p>
           <NavItem to="/cms/cuenta">Mi cuenta</NavItem>

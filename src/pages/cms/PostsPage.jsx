@@ -121,7 +121,7 @@ export default function PostsPage() {
       {toDelete && (
         <ConfirmDialog
           title="¿Eliminar este post?"
-          message={`“${toDelete.title}” se eliminará del CMS. Si ya estaba en el blog, desaparecerá cuando vuelvas a generar el sitio.`}
+          message={`“${toDelete.title}” dejará de verse en el CMS. Si ya estaba en el blog, desaparecerá cuando vuelvas a generar el sitio. Sus visitas se conservan en las métricas.`}
           confirmLabel="Eliminar post"
           danger
           busy={deleting}

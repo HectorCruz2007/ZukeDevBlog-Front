@@ -9,6 +9,7 @@ import './styles/editor.css';
 import './styles/blog.css';
 import './styles/metrics.css';
 import './styles/templates.css';
+import './styles/landing.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

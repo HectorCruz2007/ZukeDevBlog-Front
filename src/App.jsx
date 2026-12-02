@@ -9,6 +9,7 @@ import TemplateEditorPage from './pages/cms/TemplateEditorPage';
 import GeneratePage from './pages/generator/GeneratePage';
 import BuildPage from './pages/generator/BuildPage';
 import AccountPage from './pages/cms/AccountPage';
+import LandingPage from './pages/cms/LandingPage';
 import HomePage from './pages/blog/HomePage';
 import PostPage from './pages/blog/PostPage';
 import NotFoundPage from './pages/blog/NotFoundPage';
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="posts/new" element={<EditorPage />} />
         <Route path="posts/:id" element={<EditorPage />} />
         <Route path="metricas" element={<MetricsPage />} />
+        <Route path="landing" element={<LandingPage />} />
         <Route path="plantillas" element={<TemplatesPage />} />
         <Route path="plantillas/:id" element={<TemplateEditorPage />} />
         <Route path="cuenta" element={<AccountPage />} />

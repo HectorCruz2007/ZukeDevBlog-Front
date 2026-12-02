@@ -9,6 +9,7 @@ Front completo de ZukeDevBlog, basado en las vistas de Figma (paleta morada). Ne
 | **API** (FastAPI + SQLite, contrato en `CONTRATO.md`) | https://github.com/HectorCruz2007/ZukeDevBlog-API |
 | **Front del CMS** (este repositorio) | https://github.com/HectorCruz2007/ZukeDevBlog-Front |
 | **Blog publicado** (lo genera la API) | https://github.com/HectorCruz2007/ZukeDevBlog · https://hectorcruz2007.github.io/ZukeDevBlog/ |
+| **Landing publicada** (también la genera la API) | https://github.com/HectorCruz2007/ZukeDevLanding · https://hectorcruz2007.github.io/ZukeDevLanding/ |
 
 El diseño en Figma está enlazado en la sección [Diseño](#diseño).
 
@@ -19,7 +20,8 @@ El diseño en Figma está enlazado en la sección [Diseño](#diseño).
 | **Plantillas** | `/cms/plantillas`, `/cms/plantillas/:id` | Plantillas incluidas y propias: usar, crear, editar, duplicar y eliminar. |
 | **Mi cuenta** | `/cms/cuenta` | Cambiar la contraseña del administrador (pide la actual; la sesión sigue abierta con el token nuevo). |
 | **Métricas** | `/cms/metricas` | Visitas por día (7, 14 o 30 días) con comparación, posts más vistos, contenido y generaciones. |
-| **Generador** | `/cms/sitio`, `/cms/sitio/builds/:id` | Generar el sitio y publicarlo en **GitHub Pages**, ver el avance en vivo (pasos y registro) y el historial. |
+| **Landing** | `/cms/landing` | Editar el portafolio: encabezado, hero, proyectos (con tecnologías), habilidades y redes. Los blogs recientes salen solos del blog publicado. |
+| **Generador** | `/cms/sitio`, `/cms/sitio?sitio=landing`, `/cms/sitio/builds/:id` | Generar el blog o la landing y publicarlos en **GitHub Pages** (cada uno en su repositorio), ver el avance en vivo (pasos y registro) y el historial. |
 
 ## Requisitos
 
@@ -70,6 +72,23 @@ Guardar un borrador no cambia el blog. Si editas un post que ya estaba publicado
 
 Para publicar en GitHub Pages, la API necesita su archivo `.env` con el token y el repositorio (ver "Publicar en GitHub Pages" en el README de `ZukeDevBlog-API`). Si falta, la página **Generar sitio** lo avisa.
 
+## Landing
+
+En **Landing** (barra lateral) se edita el portafolio, con cuatro pestañas:
+
+- **Perfil y hero:** título de la pestaña, nombre y logo, enlaces del encabezado y el hero (foto, saludo, descripción, imagen del personaje y botón de GitHub).
+- **Proyectos:** nombre, descripción, imagen, enlace opcional y tecnologías (se eligen de una lista con iconos). Se pueden agregar, quitar y reordenar.
+- **Habilidades:** nombre, descripción e imagen.
+- **Redes:** enlaces del pie. Cada uno es un enlace, un correo o un texto que se copia al hacer clic (por ejemplo el usuario de Discord).
+
+Notas:
+
+- **Guardar cambios** guarda en la API pero no publica. Después, **Generar landing** abre **Generar sitio** con la pestaña Landing. El botón se desactiva mientras haya cambios sin guardar.
+- La sección Blogs recientes no se edita: muestra los 4 últimos posts del blog ya publicado. Si acabas de publicar posts, genera primero el blog.
+- Si la API rechaza algo (por ejemplo un enlace que no empieza con `https://`), el campo se marca en rojo y la pestaña muestra un aviso.
+- **Vista previa** abre la última landing generada (`/landing-preview/`), y funciona aunque la publicación en GitHub no se haya configurado.
+- Cada generación reemplaza todo el contenido del repositorio de la landing.
+
 ## Editor por bloques
 
 | Bloque | Qué se edita |
@@ -108,8 +127,8 @@ Para publicar en GitHub Pages, la API necesita su archivo `.env` con el token y 
 
 ## Diseño
 
-Las pantallas y los componentes están en Figma: https://www.figma.com/design/bweXpA31cIBoh4L3Uqg7VB/Sin-t%C3%ADtulo?node-id=0-1&t=NSkEKoZHDxdBAvic-1
+Las pantallas y los componentes están en Figma: https://www.figma.com/design/bweXpA31cIBoh4L3Uqg7VB (solo mockups: las pantallas del CMS y de la landing, y sus componentes).
 
 ## Conexión con la API
 
-En modo desarrollo, Vite reenvía `/api` y `/static` a `http://127.0.0.1:8000` (ver `vite.config.js`), así que no hace falta configurar nada. Si la API está en otra dirección, copia `.env.example` como `.env` y cambia `VITE_API_URL`.
+En modo desarrollo, Vite reenvía `/api`, `/static`, `/landing-assets` y `/landing-preview` a `http://127.0.0.1:8000` (ver `vite.config.js`), así que no hace falta configurar nada. Si la API está en otra dirección, copia `.env.example` como `.env` y cambia `VITE_API_URL`.
